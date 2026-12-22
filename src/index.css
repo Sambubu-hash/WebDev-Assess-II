@@ -1,0 +1,38 @@
+/* Global styles. CSS variables keep colours, spacing and fonts consistent across every component. */
+:root {
+  --colour-bg: #f6f7fb;
+  --colour-surface: #ffffff;
+  --colour-text: #1f2333;
+  --colour-muted: #6b7083;
+  --colour-primary: #5b5bd6;
+  --colour-success: #2fb57c;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --radius: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Makes padding count inside an element's width, so layouts don't overflow */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--colour-bg);
+  color: var(--colour-text);
+  line-height: 1.5;
+}
+
+/* Mobile-first: base styles are for phones. Wider screens get media queries later. */
+.app {
+  padding: var(--space-md);
+}
