@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1",
+    "name": "Drink water",
+    "emoji": "💧",
+    "colour": "#2563eb",
+    "completedDates": []
+  },
+  {
+    "id": "2",
+    "name": "Read 10 pages",
+    "emoji": "📚",
+    "colour": "#d9480f",
+    "completedDates": []
+  }
+]
