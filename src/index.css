@@ -1,11 +1,15 @@
 /* Global styles. CSS variables keep colours, spacing and fonts consistent across every component. */
 :root {
+  color-scheme: light dark;
+
   --colour-bg: #f6f7fb;
   --colour-surface: #ffffff;
+  --colour-border: #dfe2ec;
   --colour-text: #1f2333;
-  --colour-muted: #6b7083;
+  --colour-muted: #5d6275;
   --colour-primary: #5b5bd6;
-  --colour-success: #2fb57c;
+  --colour-link: #4a4ac4;
+  --colour-danger: #c0262d;
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -15,6 +19,19 @@
 
   --radius: 12px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dark mode: only the colours change, and every component picks them up automatically */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --colour-bg: #14161f;
+    --colour-surface: #1f2230;
+    --colour-border: #353a4d;
+    --colour-text: #eef0f7;
+    --colour-muted: #a9afc3;
+    --colour-link: #a9a9ff;
+    --colour-danger: #ff8a8f;
+  }
 }
 
 /* Makes padding count inside an element's width, so layouts don't overflow */
@@ -32,7 +49,41 @@ body {
   line-height: 1.5;
 }
 
-/* Mobile-first: base styles are for phones. Wider screens get media queries later. */
-.app {
-  padding: var(--space-md);
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* A clear outline for people using a keyboard */
+:focus-visible {
+  outline: 3px solid var(--colour-link);
+  outline-offset: 2px;
+}
+
+/* Turn off animations for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
