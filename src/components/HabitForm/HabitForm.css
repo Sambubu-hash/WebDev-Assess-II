@@ -1,0 +1,139 @@
+/* Phone: fills the whole screen */
+.habit-form {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: var(--space-lg) var(--space-md);
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border: none;
+}
+
+.habit-form::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.habit-form form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.habit-form h2 {
+  font-size: 1.5rem;
+}
+
+.habit-form__name {
+  display: grid;
+  gap: var(--space-sm);
+  font-weight: 600;
+}
+
+/* 16px text or bigger stops iPhones zooming in when you tap the box */
+.habit-form__name input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  font-size: 1rem;
+  font-weight: 400;
+  background: var(--colour-bg);
+  border: 1px solid var(--colour-muted);
+  border-radius: var(--radius);
+}
+
+.habit-form fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.habit-form legend {
+  padding: 0;
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+}
+
+/* Six equal columns, so both rows of icons and the colours line up */
+.habit-form__options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.habit-form__option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The real radio button is invisible but still works with a mouse, touch or keyboard */
+.habit-form__option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.habit-form__option span {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  font-size: 1.375rem;
+  background: var(--colour-bg);
+  border-radius: var(--radius);
+}
+
+.habit-form__option input:checked + span {
+  outline: 3px solid var(--colour-text);
+  outline-offset: 2px;
+}
+
+.habit-form__option input:focus-visible + span {
+  outline: 3px solid var(--colour-link);
+  outline-offset: 2px;
+}
+
+.habit-form__error {
+  color: var(--colour-danger);
+}
+
+.habit-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.habit-form__actions button {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: none;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+/* margin-right: auto pushes Delete away from Save, so it isn't hit by accident */
+.habit-form__actions .habit-form__delete {
+  margin-right: auto;
+  color: var(--colour-danger);
+}
+
+.habit-form__actions .habit-form__save {
+  color: #ffffff;
+  background: var(--colour-primary);
+  border-color: var(--colour-primary);
+}
+
+/* Tablet and desktop: a centred pop-up */
+@media (min-width: 720px) {
+  .habit-form {
+    width: 28rem;
+    height: fit-content;
+    max-height: 90dvh;
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+  }
+}
