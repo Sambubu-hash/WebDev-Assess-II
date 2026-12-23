@@ -1,0 +1,63 @@
+.habit-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+/* 56px wide, so it is easy to hit with a thumb */
+.habit-card__tick {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  background: none;
+  border: 3px solid var(--habit-colour);
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.habit-card__tick:active {
+  transform: scale(0.92);
+}
+
+/* Filled in with the habit's colour once it is done */
+.habit-card__tick[aria-pressed='true'] {
+  color: #ffffff;
+  font-weight: 700;
+  background: var(--habit-colour);
+}
+
+/* min-width: 0 lets long names wrap instead of pushing the card wider */
+.habit-card__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.habit-card__text p {
+  font-size: 0.875rem;
+  color: var(--colour-muted);
+}
+
+.habit-card__text strong {
+  color: var(--colour-text);
+}
+
+.habit-card__edit {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--colour-link);
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+}
+
+.habit-card__edit:hover {
+  text-decoration: underline;
+}
