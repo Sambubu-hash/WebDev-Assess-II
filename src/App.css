@@ -1,0 +1,27 @@
+/* Page layout, version 1: a header with a list of habit cards below it. */
+.app {
+  padding: var(--space-lg) var(--space-md);
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.app__header button {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  color: #ffffff;
+  background: var(--colour-primary);
+  border: none;
+  border-radius: var(--radius);
+}
+
+/* Fits as many cards per row as there is room for, each at least 18rem wide */
+.app__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-md);
+}
