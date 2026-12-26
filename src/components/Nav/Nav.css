@@ -1,0 +1,122 @@
+/* Phone: a bar fixed to the bottom, where thumbs can reach it */
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--colour-surface);
+  border-top: 1px solid var(--colour-border);
+}
+
+.nav__logo {
+  display: none;
+}
+
+.nav__link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--colour-muted);
+  background: none;
+  border: none;
+}
+
+.nav__link[aria-current] {
+  color: var(--colour-link);
+  font-weight: 700;
+}
+
+.nav__icon {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* The round + button floats above the bar */
+.nav__add {
+  position: absolute;
+  right: var(--space-md);
+  bottom: calc(100% + var(--space-md));
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #ffffff;
+  background: var(--colour-primary);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+}
+
+/* Hides the words but keeps them for screen readers */
+.nav__add-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Desktop: the bar becomes a sidebar */
+@media (min-width: 1024px) {
+  .nav {
+    position: sticky;
+    inset: 0 auto auto 0;
+    flex-direction: column;
+    gap: var(--space-xs);
+    height: 100vh;
+    padding: var(--space-xl) var(--space-md);
+    border-top: none;
+    border-right: 1px solid var(--colour-border);
+  }
+
+  .nav__logo {
+    display: block;
+    margin: 0 0 var(--space-lg) var(--space-md);
+    font-size: 1.375rem;
+    font-weight: 800;
+  }
+
+  .nav__link {
+    flex: none;
+    flex-direction: row;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    font-size: 1rem;
+    border-radius: var(--radius);
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current] {
+    background: var(--colour-bg);
+  }
+
+  /* Stats are always on screen here, so this link isn't needed */
+  .nav__link--stats {
+    display: none;
+  }
+
+  .nav__add {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    width: 100%;
+    height: 2.75rem;
+    margin-top: var(--space-lg);
+    font-size: 1rem;
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+
+  .nav__add-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
