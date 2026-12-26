@@ -1,0 +1,58 @@
+.heatmap {
+  padding: var(--space-md);
+  background: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+.heatmap__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.heatmap__header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.heatmap__header p {
+  flex: none;
+  font-size: 0.875rem;
+  color: var(--colour-muted);
+}
+
+/* 7 equal columns, one for each day of the week */
+.heatmap__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.heatmap__weekday {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--colour-muted);
+}
+
+.heatmap__day {
+  height: 2.5rem;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--colour-muted);
+  background: var(--colour-bg);
+  border: 1px solid var(--colour-border);
+  border-radius: 6px;
+}
+
+.heatmap__day:hover {
+  border-color: var(--habit-colour);
+}
+
+.heatmap__day[aria-pressed='true'] {
+  color: #ffffff;
+  font-weight: 700;
+  background: var(--habit-colour);
+  border-color: var(--habit-colour);
+}
