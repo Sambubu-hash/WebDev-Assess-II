@@ -1,19 +1,26 @@
 // Top-level component: holds the data, talks to the server and lays out the page.
 import { useEffect, useState } from 'react';
 import * as api from './api.js';
+import Nav from './components/Nav/Nav.jsx';
 import HabitCard from './components/HabitCard/HabitCard.jsx';
 import HabitForm from './components/HabitForm/HabitForm.jsx';
+import Heatmap from './components/Heatmap/Heatmap.jsx';
+import StatsPanel from './components/StatsPanel/StatsPanel.jsx';
 import './App.css';
 
 function App() {
   const [habits, setHabits] = useState(null); // null means "still loading"
+  const [stats, setStats] = useState(null);
+  const [view, setView] = useState('today'); // 'today', 'history' or 'stats'
   const [form, setForm] = useState(null); // null = closed, otherwise { habit }
   const [error, setError] = useState('');
 
-  // Get the latest habits from the server
+  // Get the latest habits and stats from the server
   async function loadData() {
     try {
-      setHabits(await api.getHabits());
+      const [newHabits, newStats] = await Promise.all([api.getHabits(), api.getStats()]);
+      setHabits(newHabits);
+      setStats(newStats);
       setError('');
     } catch (problem) {
       setError(problem.message);
@@ -25,9 +32,9 @@ function App() {
     loadData();
   }, []);
 
-  async function handleToggle(id) {
+  async function handleToggle(id, date) {
     try {
-      await api.toggleHabit(id);
+      await api.toggleHabit(id, date);
       await loadData();
     } catch (problem) {
       setError(problem.message);
@@ -51,28 +58,72 @@ function App() {
     await loadData();
   }
 
+  const doneCount = habits?.filter((habit) => habit.doneToday).length ?? 0;
+  const today = new Date().toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+
   return (
-    <main className="app">
-      <header className="app__header">
-        <h1>Today</h1>
-        <button type="button" onClick={() => setForm({ habit: null })}>
-          Add habit
-        </button>
-      </header>
+    <div className={`app app--${view}`}>
+      <Nav view={view} onChange={setView} onAdd={() => setForm({ habit: null })} />
 
-      {error && <p role="alert">{error}</p>}
-      {!habits && !error && <p>Loading your habits...</p>}
+      <main className="app__main">
+        <header className="app__header">
+          <p className="app__date">{today}</p>
+          <h1>{view === 'history' ? 'History' : 'Today'}</h1>
+          {view !== 'history' && habits?.length > 0 && (
+            <>
+              <p className="app__summary">
+                {doneCount === habits.length
+                  ? 'All done. See you tomorrow!'
+                  : `${doneCount} of ${habits.length} done`}
+              </p>
+              <progress value={doneCount} max={habits.length} aria-label="Habits done today" />
+            </>
+          )}
+          {view === 'history' && (
+            <p className="app__summary">Your last 4 weeks. Tap a day to fix one you missed.</p>
+          )}
+        </header>
 
-      <div className="app__grid">
-        {habits?.map((habit) => (
-          <HabitCard
-            key={habit.id}
-            habit={habit}
-            onToggle={() => handleToggle(habit.id)}
-            onEdit={() => setForm({ habit })}
-          />
-        ))}
-      </div>
+        {error && (
+          <div className="app__error" role="alert">
+            <p>{error}</p>
+            <button type="button" onClick={loadData}>Try again</button>
+          </div>
+        )}
+
+        {!habits && !error && <p>Loading your habits...</p>}
+
+        {habits?.length === 0 && (
+          <div className="app__empty">
+            <h2>No habits yet</h2>
+            <p>Start with something small that you can do every day.</p>
+            <button type="button" onClick={() => setForm({ habit: null })}>
+              Add your first habit
+            </button>
+          </div>
+        )}
+
+        <div className="app__grid">
+          {habits?.map((habit) =>
+            view === 'history' ? (
+              <Heatmap key={habit.id} habit={habit} onToggle={handleToggle} />
+            ) : (
+              <HabitCard
+                key={habit.id}
+                habit={habit}
+                onToggle={() => handleToggle(habit.id)}
+                onEdit={() => setForm({ habit })}
+              />
+            )
+          )}
+        </div>
+      </main>
+
+      <aside className="app__stats">{stats && <StatsPanel stats={stats} />}</aside>
 
       {form && (
         <HabitForm
@@ -82,7 +133,7 @@ function App() {
           onClose={() => setForm(null)}
         />
       )}
-    </main>
+    </div>
   );
 }
 
